@@ -46,8 +46,8 @@ db.connect(err => {
 });
 
 // Initialize Twilio client
-const accountSid = 'AC38729eaf6085fad62f2e90b227793552'; // Replace with your Twilio Account SID
-const authToken = 'f22147268ad7a71d1263306fb7cf0376'; // Replace with your Twilio Auth Token
+const accountSid = ''; // Replace with your Twilio Account SID
+const authToken = ''; // Replace with your Twilio Auth Token
 const client = new twilio(accountSid, authToken); // Initialize the Twilio client
 
 // Middleware to check if the user is logged in
