@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <ul>
+            <li><a href="index.html">Dashboards</a></li>
+            <li><a href="device-details.html?device_id=smart-door-lock">Smart Door Lock</a></li>
+            <li><a href="SFD.html">Smart Fire Detector</a></li>
+            <li><a href="SIS.html">Smart Irrigation System</a></li>
+            <li><a href="STS.html">Smart Thermostat System</a></li>
+            <li><a href="SL.html">Smart Light</a></li>
+            <li><a href="SF.html">Smart Fan</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <h1>Smart Fire Detector - System Dashboard</h1>
+        
+        <!-- Table to display Smart Fire Detector values -->
+        <table border="1" class="device-table">
+            <thead>
+                <tr>
+                    <th>Sensor ID</th>
+                    <th>Status</th>
+                    <th>Battery Level (%)</th>
+                    <th>Last Fire Alert</th>
+                    <th>Last Maintenance Date</th>
+                    <th>Current Temperature (°C)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Example row with functional details -->
+                <tr>
+                    <td>FD-001</td>
+                    <td>Active</td>
+                    <td>78%</td>
+                    <td>None</td>
+                    <td>2024-09-15</td>
+                    <td>25°C</td>
+                </tr>
+                <tr>
+                    <td>FD-002</td>
+                    <td>Inactive</td>
+                    <td>Low (12%)</td>
+                    <td>2024-10-10 14:23</td>
+                    <td>2024-06-20</td>
+                    <td>23°C</td>
+                </tr>
+                <tr>
+                    <td>FD-003</td>
+                    <td>Active</td>
+                    <td>65%</td>
+                    <td>None</td>
+                    <td>2024-07-30</td>
+                    <td>27°C</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Add some functionality for user interaction -->
+        <h2>Functionalities</h2>
+        <ul>
+            <li><button onclick="triggerAlarm()">Trigger Fire Alarm</button></li>
+            <li><button onclick="sendAlert()">Send Maintenance Alert</button></li>
+        </ul>
+    </div>
+
+    <!-- JavaScript for handling the new functionalities -->
+    <script>
+        function triggerAlarm() {
+            alert('Fire Alarm triggered! Evacuate the building.');
+            // Additional functionality can be added here (e.g., log event)
+        }
+
+        function sendAlert() {
+            alert('Maintenance alert sent to the relevant personnel.');
+            // Additional functionality for sending alerts can be added here
+        }
+
+    </script>
+        
+</body>
+</html>

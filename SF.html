@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <div class="sidebar">
+        <ul>
+            <li><a href="index.html">Dashboards</a></li>
+            <li><a href="device-details.html?device_id=smart-door-lock">Smart Door Lock</a></li>
+            <li><a href="SFD.html">Smart Fire Detector</a></li>
+            <li><a href="SIS.html">Smart Irrigation System</a></li>
+            <li><a href="STS.html">Smart Thermostat System</a></li>
+            <li><a href="SL.html">Smart Light</a></li>
+            <li><a href="SF.html">Smart Fan</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <h1>Smart Fan - System Dashboard</h1>
+
+        <!-- Table to display Smart Fan values -->
+        <table border="1" class="device-table">
+            <thead>
+                <tr>
+                    <th>Fan ID</th>
+                    <th>Status</th>
+                    <th>Speed (RPM)</th>
+                    <th>Power Consumption (Watts)</th>
+                    <th>Last Maintenance Date</th>
+                    <th>Current Room Temperature (°C)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Example rows with functional details -->
+                <tr>
+                    <td>SF-001</td>
+                    <td>On</td>
+                    <td>1200 RPM</td>
+                    <td>40W</td>
+                    <td>2024-07-25</td>
+                    <td>26°C</td>
+                </tr>
+                <tr>
+                    <td>SF-002</td>
+                    <td>Off</td>
+                    <td>0 RPM</td>
+                    <td>0W</td>
+                    <td>2024-06-18</td>
+                    <td>24°C</td>
+                </tr>
+                <tr>
+                    <td>SF-003</td>
+                    <td>On</td>
+                    <td>1400 RPM</td>
+                    <td>45W</td>
+                    <td>2024-08-12</td>
+                    <td>27°C</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Add some functionality for user interaction -->
+        <h2>Functionalities</h2>
+        <ul>
+            <li><button onclick="turnOnFan()">Turn On All Fans</button></li>
+            <li><button onclick="turnOffFan()">Turn Off All Fans</button></li>
+        </ul>
+    </div>
+
+    <!-- JavaScript for handling the new functionalities -->
+    <script>
+        function turnOnFan() {
+            alert('All fans have been turned on.');
+            // Logic to turn on the fans can be added here
+        }
+
+        function turnOffFan() {
+            alert('All fans have been turned off.');
+            // Logic to turn off the fans can be added here
+        }
+
+    </script>
+
+</body>
+</html>

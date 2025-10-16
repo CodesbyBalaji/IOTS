@@ -1,0 +1,62 @@
+body {
+    background-image: url('images/Login.jpg'); /* Specify the path to your background image */
+    background-size: cover; /* Cover the entire page */
+    background-position: center; /* Center the background image */
+    background-repeat: no-repeat; /* Prevent repeating the background image */
+    height: 100vh; /* Full height of the viewport */
+    display: flex; /* Align items */
+    justify-content: center; /* Center content horizontally */
+    align-items: center; /* Center content vertically */
+    color: white; /* Optional: Change text color */
+}
+
+.login-container {
+    max-width: 400px;
+    margin: auto;
+    text-align: center; /* Center the login text */
+}
+
+h2 {
+    margin-bottom: 20px; /* Space between Login title and the form */
+}
+
+form {
+    width: 100%; /* Full width of the container */
+}
+
+label {
+    display: block;
+    margin: 10px 0 5px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+.signup-text {
+    margin-top: 15px; /* Space between the login button and the sign-up text */
+}
+
+.signup-text a {
+    color: lightblue; /* Optional: Change link color */
+    text-decoration: none; /* Remove underline */
+}
+
+.signup-text a:hover {
+    text-decoration: underline; /* Add underline on hover */
+}

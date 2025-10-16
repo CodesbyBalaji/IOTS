@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Access</title>
+    <link rel="stylesheet" href="adminstyle.css">
+</head>
+<body>
+    <div class="sidebar">
+        <ul>
+            <li><a href="admin.html">Dashboards</a></li>
+            <li><a href="admin-device-details.html">Smart Door Lock</a></li>
+            <li><a href="adminSFD.html">Smart Fire Detector</a></li>
+            <li><a href="adminSIS.html">Smart Irrigation System</a></li>
+            <li><a href="adminSTS.html">Smart Thermostat System</a></li>
+            <li><a href="adminSL.html">Smart Light</a></li>
+            <li><a href="adminSF.html">Smart Fan</a></li>
+            <li><a href="Admin_Access.html">Admin Access</a></li>
+            <li><a href="adminwebcam.html">Camera Access</a></li>
+        </ul>
+    </div>
+
+    <div class="user-list">
+        <h2>Logged-in Users</h2>
+        <table id="usersTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- User data will be populated here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Fetch logged-in users
+        fetch('/api/logged-in-users')
+            .then(response => response.json())
+            .then(data => {
+                const usersTable = document.getElementById('usersTable').getElementsByTagName('tbody')[0];
+                data.forEach(user => {
+                    const row = usersTable.insertRow();
+                    row.innerHTML = `
+                        <td>${user.id}</td>
+                        <td>${user.username}</td>
+                        <td>
+                            <button onclick="${user.blocked ? `unblockUser(${user.id})` : `blockUser(${user.id})`}">
+                                ${user.blocked ? 'Unblock' : 'Block'}
+                            </button>
+                        </td>
+                    `;
+                });
+            })
+            .catch(error => console.error('Error fetching users:', error));
+
+        // Block a user
+        function blockUser(userId) {
+            fetch('/api/block-user', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ userId }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message);
+                location.reload(); // Reload the page to update the user list
+            })
+            .catch(error => console.error('Error blocking user:', error));
+        }
+
+        // Unblock a user
+        function unblockUser(userId) {
+            fetch('/api/unblock-user', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ userId }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message);
+                location.reload(); // Reload the page to update the user list
+            })
+            .catch(error => console.error('Error unblocking user:', error));
+        }
+    </script>
+</body>
+</html>

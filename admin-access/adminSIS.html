@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Irrigation System - Dashboard</title>
+    <link rel="stylesheet" href="adminstyle.css">
+</head>
+<body>
+    <div class="sidebar">
+        <ul>
+            <li><a href="admin.html">Dashboards</a></li>
+            <li><a href="admin-device-details.html">Smart Door Lock</a></li>
+            <li><a href="adminSFD.html">Smart Fire Detector</a></li>
+            <li><a href="adminSIS.html">Smart Irrigation System</a></li>
+            <li><a href="adminSTS.html">Smart Thermostat System</a></li>
+            <li><a href="adminSL.html">Smart Light</a></li>
+            <li><a href="adminSF.html">Smart Fan</a></li>
+            <li><a href="Admin_Access.html">Admin Access</a></li>
+            <li><a href="adminwebcam.html">Camera Access</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <h1>Smart Irrigation System - Dashboard</h1>
+
+        <!-- Table to display Smart Irrigation System values -->
+        <table border="1" class="device-table">
+            <thead>
+                <tr>
+                    <th>Irrigation ID</th>
+                    <th>Status</th>
+                    <th>Water Level (%)</th>
+                    <th>Last Watering Date</th>
+                    <th>Soil Moisture Level (%)</th>
+                    <th>Current Weather Conditions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Example rows with functional details -->
+                <tr>
+                    <td>IS-001</td>
+                    <td>Active</td>
+                    <td>85%</td>
+                    <td>2024-10-15</td>
+                    <td>40%</td>
+                    <td>Sunny</td>
+                </tr>
+                <tr>
+                    <td>IS-002</td>
+                    <td>Inactive</td>
+                    <td>30%</td>
+                    <td>2024-10-10</td>
+                    <td>20%</td>
+                    <td>Cloudy</td>
+                </tr>
+                <tr>
+                    <td>IS-003</td>
+                    <td>Active</td>
+                    <td>60%</td>
+                    <td>2024-10-14</td>
+                    <td>35%</td>
+                    <td>Rainy</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Add some functionality for user interaction -->
+        <h2>Functionalities</h2>
+        <ul>
+            <li><button onclick="startIrrigation()">Start Irrigation</button></li>
+            <li><button onclick="stopIrrigation()">Stop Irrigation</button></li>
+            <li><button onclick="checkWaterLevel()">Check Water Level</button></li>
+        </ul>
+    </div>
+
+    <!-- JavaScript for handling the new functionalities -->
+    <script>
+        function startIrrigation() {
+            alert('Irrigation has been started for all active systems.');
+            // Logic to start irrigation can be added here
+        }
+
+        function stopIrrigation() {
+            alert('Irrigation has been stopped for all active systems.');
+            // Logic to stop irrigation can be added here
+        }
+
+        function checkWaterLevel() {
+            alert('Checking water level for all systems...');
+            // Logic to check water level can be added here
+        }
+    </script>
+</body>
+</html>

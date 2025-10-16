@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Details</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <div class="sidebar">
+        <ul>
+            <li><a href="index.html">Dashboards</a></li>
+            <li><a href="SFD.html">Smart Door Lock</a></li>
+            <li><a href="SFD.html">Smart Fire Detector</a></li>
+            <li><a href="SIS.html">Smart Irrigation System</a></li>
+            <li><a href="STS.html">Smart Thermostat System</a></li>
+            <li><a href="SL.html">Smart Light</a></li>
+            <li><a href="SF.html">Smart Fan</a></li>
+            <li><a href="Admin_Access.html" id="admin-link" style="display: none;">Admin Access</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <h2>Device Data</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Device ID</th>
+                    <th>Data</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody id="device-data">
+                <!-- Dynamic data will go here -->
+            </tbody>
+        </table>
+        <button id="clear-data-btn">Clear Data</button>
+        <button id="download-data-btn">Download Smart Door Lock Data</button>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            fetchData();
+
+            // Attach click event to the buttons
+            document.getElementById('clear-data-btn').addEventListener('click', clearData);
+        });
+
+        function fetchData() {
+            fetch('http://localhost:3000/api/device-data')
+                .then(response => response.json())
+                .then(data => {
+                    const deviceDataContainer = document.getElementById('device-data');
+                    deviceDataContainer.innerHTML = ''; // Clear previous data
+
+                    // Store data in Local Storage
+                    localStorage.setItem('deviceData', JSON.stringify(data));
+
+                    data.forEach(device => {
+                        const row = `<tr>
+                            <td>${device.device_id}</td>
+                            <td>${device.data}</td>
+                            <td>${device.timestamp}</td>
+                        </tr>`;
+                        deviceDataContainer.innerHTML += row;
+                    });
+                })
+                .catch(error => console.error('Error fetching data:', error));
+        }
+
+        function clearData() {
+            // Clear Local Storage
+            localStorage.removeItem('deviceData');
+            document.getElementById('device-data').innerHTML = ''; // Clear displayed data
+            alert('Data cleared from Local Storage!');
+        } 
+
+        // Load data from Local Storage when the page loads
+        window.onload = function() {
+            const storedData = localStorage.getItem('deviceData');
+            if (storedData) {
+                const data = JSON.parse(storedData);
+                const deviceDataContainer = document.getElementById('device-data');
+                deviceDataContainer.innerHTML = ''; // Clear previous data
+                data.forEach(device => {
+                    const row = `<tr>
+                        <td>${device.device_id}</td>
+                        <td>${device.data}</td>
+                        <td>${device.timestamp}</td>
+                    </tr>`;
+                    deviceDataContainer.innerHTML += row;
+                });
+            }
+        };
+
+        // Attach click event to the download button
+        document.getElementById('download-data-btn').addEventListener('click', downloadData);
+
+        function downloadData() {
+            // Make a request to the download endpoint
+            fetch('http://localhost:3000/api/download-smart-door-lock-data')
+                .then(response => {
+                    if (response.ok) {
+                        return response.blob(); // Convert response to blob
+                    }
+                    throw new Error('Network response was not ok.');
+                })
+                .then(blob => {
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    a.download = 'smart_door_lock_data.csv'; // Set the file name
+                    document.body.appendChild(a);
+                    a.click(); // Trigger download
+                    window.URL.revokeObjectURL(url); // Cleanup
+                })
+                .catch(err => console.error('Download failed:', err));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="sidebar">
+        <ul>
+            <li><a href="index.html">Dashboards</a></li>
+            <li><a href="device-details.html?device_id=smart-door-lock">Smart Door Lock</a></li>
+            <li><a href="SFD.html">Smart Fire Detector</a></li>
+            <li><a href="SIS.html">Smart Irrigation System</a></li>
+            <li><a href="STS.html">Smart Thermostat System</a></li>
+            <li><a href="SL.html">Smart Light</a></li>
+            <li><a href="SF.html">Smart Fan</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <h1>Smart Light - System Dashboard</h1>
+
+        <!-- Table to display Smart Light values -->
+        <table border="1" class="device-table">
+            <thead>
+                <tr>
+                    <th>Light ID</th>
+                    <th>Status</th>
+                    <th>Brightness Level (%)</th>
+                    <th>Power Consumption (Watts)</th>
+                    <th>Last Maintenance Date</th>
+                    <th>Current Color</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Example rows with functional details -->
+                <tr>
+                    <td>SL-001</td>
+                    <td>On</td>
+                    <td>75%</td>
+                    <td>15W</td>
+                    <td>2024-09-30</td>
+                    <td>Warm White</td>
+                </tr>
+                <tr>
+                    <td>SL-002</td>
+                    <td>Off</td>
+                    <td>0%</td>
+                    <td>0W</td>
+                    <td>2024-08-20</td>
+                    <td>N/A</td>
+                </tr>
+                <tr>
+                    <td>SL-003</td>
+                    <td>On</td>
+                    <td>100%</td>
+                    <td>20W</td>
+                    <td>2024-10-05</td>
+                    <td>Cool White</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Add some functionality for user interaction -->
+        <h2>Functionalities</h2>
+        <ul>
+            <li><button onclick="turnOnLights()">Turn On All Lights</button></li>
+            <li><button onclick="turnOffLights()">Turn Off All Lights</button></li>
+            <li><button onclick="adjustBrightness()">Adjust Brightness</button></li>
+        </ul>
+    </div>
+
+    <!-- JavaScript for handling the new functionalities -->
+    <script>
+        function turnOnLights() {
+            alert('All lights have been turned on.');
+            // Logic to turn on the lights can be added here
+        }
+
+        function turnOffLights() {
+            alert('All lights have been turned off.');
+            // Logic to turn off the lights can be added here
+        }
+
+        function adjustBrightness() {
+            alert('Adjusting brightness for all lights...');
+            // Logic to adjust brightness can be added here
+        }
+    </script>
+    
+    </div>
+
+</body>
+</html>
